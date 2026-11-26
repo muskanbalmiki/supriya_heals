@@ -102,7 +102,7 @@ import React, { useState } from "react";
 import { images } from "../../data/content.js";
 import { useContent } from "../../i18n.jsx";
 import { waLink } from "../../utils/waLink.js";
-import "../../Hero.css";
+import "../../hero.css";
 
 const COLORS = ["#9a7b4f", "#4aa3d8", "#e8793a", "#bfe3d6", "#a98be0"];
 

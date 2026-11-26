@@ -80,7 +80,7 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { EN, PACKS, LANGS, buildContent, findMissing } from "./contentStore.js";
 import { api } from "./api.js";
-import "./../Lang.css";
+import "./Lang.css";
 
 export { LANGS };
 

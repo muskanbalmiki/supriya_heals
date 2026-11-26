@@ -1,0 +1,7 @@
+/* author line, book details and "Ask here" link in the shop */
+.product-by { font-size: .85rem; color: var(--ink-soft); margin: -.3rem 0 .5rem; }
+.qv-body .product-by { margin: -.2rem 0 .2rem; }
+.product-details { font-size: .9rem; color: var(--ink-soft); margin: 0 0 .8rem; }
+.ask-link { align-self: flex-start; margin-top: 1rem; font-weight: 700; color: var(--g700); text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 1px; }
+.ask-link span { font-weight: 600; color: var(--ink-soft); }
+.ask-link:hover { color: #b0861b; }

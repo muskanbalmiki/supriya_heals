@@ -1,0 +1,32 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap");
+
+/* Language switch in the header */
+.lang { display: inline-flex; border: 1.5px solid var(--gold); border-radius: 999px; overflow: hidden; order: 4; margin-left: .6rem; flex-shrink: 0; }
+.lang button { background: none; border: 0; color: var(--text); font: 700 .78rem var(--sans); padding: .4rem .7rem; cursor: pointer; white-space: nowrap; }
+.lang button.on { background: var(--gold); color: var(--g900); }
+
+/* Header: keep everything on one row and never wrap the labels */
+.header .brand { flex-shrink: 0; }
+.header .cart-btn { flex-shrink: 0; }
+.header .nav a { white-space: nowrap; }
+.header .nav .btn { white-space: nowrap; flex-shrink: 0; letter-spacing: .06em; padding-left: 1rem; padding-right: 1rem; }
+
+/* Medium screens (small laptops): tighten the spacing a little */
+@media (min-width: 901px) and (max-width: 1320px) {
+  .header .nav { gap: .9rem; }
+  .header .nav a { font-size: .88rem; }
+  .header .nav .btn { font-size: .72rem; padding: .6rem .8rem; }
+  .header .brand-name { font-size: 1.25rem; }
+}
+
+/* Marathi and Hindi both use Devanagari fonts and no letter-spacing (it breaks the letters) */
+:root[lang="mr"], :root[lang="hi"] { --serif: "Noto Serif Devanagari", Georgia, serif; --sans: "Noto Sans Devanagari", system-ui, sans-serif; --script: "Noto Serif Devanagari", Georgia, serif; }
+:root[lang="mr"] body, :root[lang="hi"] body { line-height: 1.8; }
+:root[lang="mr"] *, :root[lang="hi"] * { letter-spacing: normal !important; }
+:root[lang="mr"] h1, :root[lang="mr"] .vh h1,
+:root[lang="hi"] h1, :root[lang="hi"] .vh h1 { line-height: 1.25; }
+
+@media (max-width: 900px) {
+  .lang { margin-left: auto; order: 0; }
+  .cart-btn { margin-left: .4rem; }
+}

@@ -1,0 +1,96 @@
+/* =====================================================
+   Hero – Vastu style  (src/hero.css)
+   Uses your site colours (:root variables in styles.css).
+   ===================================================== */
+
+.vh { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 2rem;
+  min-height: min(90vh, 760px); padding: 4rem clamp(1.25rem, 6vw, 6rem) 6.5rem; overflow: hidden;
+  background: radial-gradient(ellipse at 78% 45%, rgba(18, 96, 75, .85) 0%, transparent 62%),
+              linear-gradient(180deg, var(--g800), var(--g950)); }
+.vh-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28; mix-blend-mode: luminosity; }
+.vh-pattern { position: absolute; inset: 0; opacity: .5; pointer-events: none;
+  background-image: radial-gradient(rgba(212, 166, 42, .28) 1px, transparent 1.4px); background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse at 75% 50%, #000, transparent 70%); mask-image: radial-gradient(ellipse at 75% 50%, #000, transparent 70%); }
+
+/* ---------- text side ---------- */
+.vh-text, .vh-visual { position: relative; z-index: 2; }
+.vh-eyebrow { display: inline-flex; align-items: center; gap: .7rem; font: 800 .78rem var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1rem; }
+.vh-eyebrow i { width: 38px; height: 1.5px; background: var(--gold); }
+.vh h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); letter-spacing: .04em; line-height: 1.1; color: var(--gold-light); margin: 0 0 .25em; text-shadow: 0 4px 30px rgba(0, 0, 0, .35); }
+.vh-tag { font: 400 clamp(1.5rem, 2.8vw, 2.1rem)/1.3 var(--script); color: var(--cream); margin: 0 0 .6rem; }
+.vh-line { font: 600 1.45rem var(--serif); color: var(--cream); margin: 0 0 .5rem; }
+.vh-copy { max-width: 31rem; color: var(--text); margin: 0; }
+.vh-btns { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.8rem; }
+.vh-elements { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; margin: 2rem 0 0; }
+.vh-elements li { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .9rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(5, 38, 29, .55); font: 700 .8rem var(--sans); letter-spacing: .08em; color: var(--cream); }
+.vh-elements span { width: 9px; height: 9px; border-radius: 50%; }
+
+/* ---------- artwork side ---------- */
+.vh-visual { position: relative; width: 100%; max-width: 540px; aspect-ratio: 1 / 1; margin-inline: auto; }
+
+/* image + chakra pulses (they float together) */
+.vh-art { position: absolute; inset: 0; animation: vhFloat 7s ease-in-out infinite; }
+.vh-art-img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none;
+  /* fades the square edges so the picture melts into the hero background */
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 88%, transparent 100%);
+          mask-image: radial-gradient(circle closest-side, #000 88%, transparent 100%);
+  filter: drop-shadow(0 20px 50px rgba(0, 0, 0, .45)); }
+
+/* breathing glow behind */
+.vh-glow { position: absolute; inset: 6%; border-radius: 50%; z-index: 0;
+  background: radial-gradient(circle, rgba(236, 198, 94, .35) 0%, rgba(18, 96, 75, .35) 45%, transparent 70%);
+  filter: blur(24px); animation: vhGlow 5s ease-in-out infinite; }
+.vh-art { z-index: 1; }
+
+/* orbit rings with a small travelling gold dot */
+.vh-ring { position: absolute; border-radius: 50%; pointer-events: none; z-index: 1; }
+.vh-ring-a { inset: 3%; border: 1px dashed rgba(212, 166, 42, .55); animation: vhSpin 50s linear infinite; }
+.vh-ring-b { inset: 6%; border: 1px dotted rgba(236, 198, 94, .35); animation: vhSpin 70s linear infinite reverse; }
+.vh-ring::before { content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%;
+  background: var(--gold-light); box-shadow: 0 0 12px 3px rgba(236, 198, 94, .8); }
+.vh-ring-b::before { width: 6px; height: 6px; margin-left: -3px; top: -3px; background: var(--cream); box-shadow: 0 0 10px 2px rgba(255, 255, 255, .6); }
+
+/* chakra pulses – glow rises from root to crown, then repeats */
+.vh-chakra { position: absolute; left: 50%; top: var(--y); width: 6.5%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle, var(--c) 0%, transparent 68%);
+  animation: vhChakra 4.2s ease-in-out var(--d) infinite; }
+.vh-chakra::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--c);
+  animation: vhRipple 4.2s ease-out var(--d) infinite; }
+
+/* twinkling sparkles */
+.vh-spark { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--gold-light); z-index: 1; pointer-events: none;
+  box-shadow: 0 0 10px 2px rgba(236, 198, 94, .8); animation: vhTwinkle 3.4s ease-in-out infinite; }
+
+/* ---------- floating cards ---------- */
+.vh-chip { position: absolute; z-index: 3; display: flex; flex-direction: column; padding: .8rem 1.2rem; border-radius: 14px; border: 1px solid var(--gold); background: rgba(7, 46, 36, .92); box-shadow: 0 14px 30px rgba(0, 0, 0, .4); }
+.vh-chip strong { font: 700 1.15rem var(--serif); color: var(--gold-light); }
+.vh-chip span { font-size: .8rem; color: var(--muted); }
+.vh-chip-a { left: -2%; bottom: 6%; animation: vhDrift 6s ease-in-out infinite; }
+.vh-chip-b { right: 0; top: 8%; animation: vhDrift 6s ease-in-out -3s infinite; }
+/* =====================================================
+   ANIMATION  (change the seconds to make it faster/slower)
+   ===================================================== */
+@keyframes vhFloat   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes vhSpin    { to { transform: rotate(360deg); } }
+@keyframes vhGlow    { 0%, 100% { opacity: .5; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes vhChakra  { 0%, 100% { opacity: .15; transform: translate(-50%, -50%) scale(.8); }
+                       35%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.5); } }
+@keyframes vhRipple  { 0%, 20% { opacity: 0; transform: scale(.6); } 40% { opacity: .9; } 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes vhTwinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes vhDrift   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* respect people who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  .vh-art, .vh-glow, .vh-ring, .vh-chakra, .vh-chakra::after, .vh-spark, .vh-chip { animation: none; }
+  .vh-chakra { opacity: .7; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 900px) {
+  .vh { grid-template-columns: 1fr; text-align: center; padding-top: 2.5rem; min-height: 0; }
+  .vh-visual { order: -1; max-width: 340px; width: 86%; }
+  .vh-chip { display: none; }
+  .vh-copy { margin-inline: auto; }
+  .vh-btns, .vh-elements { justify-content: center; }
+}
